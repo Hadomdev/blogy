@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+.hero {
+    text-align: center;
+    padding: 56px 0 32px;
+
+    &__title {
+        font-family: $font-serif;
+        font-size: $fs-h1;
+        margin: 0 0 12px;
+    }
+
+    &__subtitle {
+        color: $color-muted;
+        font-size: $fs-lg;
+        margin: 0;
+    }
+}
+
+.cat-head {
+    padding: 40px 0 16px;
+    border-bottom: 1px solid $color-border;
+    margin-bottom: 24px;
+
+    &__title {
+        font-family: $font-serif;
+        font-size: $fs-h1;
+        margin: 0 0 8px;
+    }
+
+    &__desc {
+        color: $color-muted;
+        margin: 0;
+        max-width: 780px;
+    }
+}

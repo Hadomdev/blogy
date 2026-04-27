@@ -1,0 +1,62 @@
+@use 'variables' as *;
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    &__count {
+        color: $color-muted;
+        font-size: $fs-sm;
+    }
+
+    &__sort {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        label {
+            color: $color-muted;
+            font-size: $fs-sm;
+        }
+
+        select {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid $color-border;
+            background: $color-surface;
+            font-size: $fs-sm;
+            color: $color-text;
+        }
+    }
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 24px 0 48px;
+
+    &__link {
+        padding: 8px 14px;
+        border: 1px solid $color-border;
+        border-radius: 6px;
+        background: $color-surface;
+        color: $color-text;
+        font-size: $fs-sm;
+        text-decoration: none;
+
+        &:hover { border-color: $color-accent; color: $color-accent; }
+
+        &--active {
+            background: $color-accent;
+            border-color: $color-accent;
+            color: #fff;
+
+            &:hover { color: #fff; }
+        }
+    }
+}

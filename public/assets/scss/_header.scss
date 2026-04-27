@@ -1,0 +1,30 @@
+@use 'variables' as *;
+
+.site-header {
+    background: $color-surface;
+    border-bottom: 1px solid $color-border;
+    padding: 18px 0;
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        font-family: $font-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: $color-text;
+        text-decoration: none;
+    }
+
+    &__nav { display: flex; gap: 24px; }
+
+    &__link {
+        color: $color-text;
+        font-weight: 500;
+
+        &:hover { color: $color-accent; text-decoration: none; }
+    }
+}

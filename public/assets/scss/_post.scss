@@ -1,0 +1,97 @@
+@use 'variables' as *;
+
+.post {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    padding: 32px;
+    margin: 32px 0;
+
+    &__head { margin-bottom: 24px; }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: $fs-sm;
+        color: $color-muted;
+        margin-bottom: 12px;
+
+        a { color: $color-accent; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    }
+
+    &__title {
+        font-family: $font-serif;
+        font-size: $fs-h1;
+        line-height: 1.2;
+        margin: 0 0 12px;
+    }
+
+    &__lead {
+        font-size: $fs-lg;
+        color: $color-muted;
+        margin: 0;
+    }
+
+    &__figure {
+        margin: 0 0 24px;
+        border-radius: $radius;
+        overflow: hidden;
+    }
+
+    &__image {
+        width: 100%;
+        max-height: 480px;
+        object-fit: cover;
+    }
+
+    &__content {
+        font-size: $fs-lg;
+        line-height: 1.7;
+        color: $color-text;
+
+        p { margin: 0 0 16px; }
+    }
+}
+
+.related {
+    margin-top: 48px;
+
+    &__title {
+        font-family: $font-serif;
+        font-size: $fs-h2;
+        margin: 0 0 18px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid $color-border;
+    }
+}
+
+.error {
+    text-align: center;
+    padding: 80px 0;
+
+    &__title {
+        font-family: $font-serif;
+        font-size: 96px;
+        margin: 0;
+        color: $color-accent;
+    }
+
+    &__text {
+        color: $color-muted;
+        font-size: $fs-lg;
+        margin: 8px 0 24px;
+    }
+
+    &__home {
+        display: inline-block;
+        padding: 10px 20px;
+        background: $color-accent;
+        color: #fff;
+        border-radius: 6px;
+        font-weight: 600;
+
+        &:hover { background: $color-accent-dark; text-decoration: none; }
+    }
+}

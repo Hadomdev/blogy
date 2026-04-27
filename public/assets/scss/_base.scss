@@ -1,0 +1,37 @@
+@use 'variables' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body.page {
+    font-family: $font-sans;
+    font-size: $fs-base;
+    line-height: 1.55;
+    color: $color-text;
+    background: $color-bg;
+}
+
+a {
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover { color: $color-accent-dark; text-decoration: underline; }
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+    max-width: $container-max;
+    margin: 0 auto;
+    padding: 0 $gap;
+}
+
+.empty {
+    text-align: center;
+    color: $color-muted;
+    padding: 48px 0;
+}
