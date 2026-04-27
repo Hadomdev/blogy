@@ -1,0 +1,22 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment
+.env
+
+# Smarty cache (compile + cache + configs)
+/storage/
+
+# Uploads
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Build artifacts
+/public/assets/css/*.map
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
