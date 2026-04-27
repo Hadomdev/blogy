@@ -1,29 +1,30 @@
 <?php
 declare(strict_types=1);
 
-// Smoke-test entry point: verifies that Nginx → PHP-FPM → MySQL stack is alive.
-// Will be replaced by the real router/bootstrap once the framework layer lands.
+use App\Controllers\ArticleController;
+use App\Controllers\CategoryController;
+use App\Controllers\HomeController;
+use App\Core\Router;
+use Dotenv\Dotenv;
 
-header('Content-Type: text/html; charset=utf-8');
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 
-echo '<h1>Blogy stack check</h1>';
-echo '<p>PHP version: <strong>' . PHP_VERSION . '</strong></p>';
+$root = dirname(__DIR__);
 
-$dbHost = getenv('DB_HOST') ?: 'mysql';
-$dbName = getenv('DB_NAME') ?: 'blogy';
-$dbUser = getenv('DB_USER') ?: 'blogy';
-$dbPass = getenv('DB_PASS') ?: 'secret';
-
-try {
-    $pdo = new PDO(
-        "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
-        $dbUser,
-        $dbPass,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
-    $version = $pdo->query('SELECT VERSION()')->fetchColumn();
-    echo '<p>MySQL connection: <strong style="color:green">OK</strong> (server ' . htmlspecialchars((string) $version) . ')</p>';
-} catch (Throwable $e) {
-    echo '<p>MySQL connection: <strong style="color:red">FAIL</strong></p>';
-    echo '<pre>' . htmlspecialchars($e->getMessage()) . '</pre>';
+if (file_exists($root . '/.env')) {
+    Dotenv::createImmutable($root)->safeLoad();
 }
+
+if (($_ENV['APP_DEBUG'] ?? getenv('APP_DEBUG')) === 'true') {
+    error_reporting(E_ALL);
+    ini_set('display_errors', '1');
+} else {
+    ini_set('display_errors', '0');
+}
+
+$router = new Router();
+$router->get('/',                   [HomeController::class,     'index']);
+$router->get('/category/{slug}',    [CategoryController::class, 'show']);
+$router->get('/article/{slug}',     [ArticleController::class,  'show']);
+
+$router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
